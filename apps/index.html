@@ -192,7 +192,7 @@ footer a{color:#eee}
 .collection{padding-top:92px}
 .collection-head{position:relative}
 .collection h2{max-width:13ch}
-.cursor-aura{position:fixed;z-index:40;left:0;top:0;width:400px;height:400px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,211,96,.22) 0,rgba(255,107,42,.2) 20%,rgba(255,63,26,.08) 44%,transparent 70%);mix-blend-mode:screen;filter:blur(7px);transform:translate3d(-1000px,-1000px,0);transition:opacity .28s;will-change:transform}
+.cursor-aura{position:fixed;z-index:40;left:0;top:0;width:560px;height:560px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,220,118,.28) 0,rgba(255,123,38,.34) 17%,rgba(255,65,24,.22) 38%,rgba(255,45,18,.08) 58%,transparent 73%);mix-blend-mode:screen;filter:blur(12px);transform:translate3d(-1000px,-1000px,0);transition:opacity .28s;will-change:transform}
 body.pointer-active .cursor-aura{opacity:.95}
 .cursor-trail{position:fixed;inset:0;z-index:39;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:1}
 
@@ -249,7 +249,7 @@ function drawRibbon(points,offset,phase,amplitude,now){
  const last=position(points.length-1);trailCtx.lineTo(last.x,last.y);
 }
 function animatePointer(now){
- if(aura&&targetX>-100){auraX+=(targetX-auraX)*.18;auraY+=(targetY-auraY)*.18;aura.style.transform='translate3d('+(auraX-200)+'px,'+(auraY-200)+'px,0)'}
+ if(aura&&targetX>-100){auraX+=(targetX-auraX)*.18;auraY+=(targetY-auraY)*.18;aura.style.transform='translate3d('+(auraX-280)+'px,'+(auraY-280)+'px,0)'}
  if(trailCtx){
   const dpr=Math.min(window.devicePixelRatio||1,2);
   trailCtx.clearRect(0,0,trailCanvas.width/dpr,trailCanvas.height/dpr);
@@ -263,12 +263,15 @@ function animatePointer(now){
    fire.addColorStop(.66,'rgba(255,126,34,.82)');
    fire.addColorStop(1,'rgba(255,228,128,1)');
    trailCtx.save();trailCtx.globalAlpha=fade;
-   drawRibbon(trailPoints,0,0,2.2,now);
-   trailCtx.strokeStyle='rgba(255,67,25,.8)';trailCtx.lineWidth=8;trailCtx.lineCap='round';trailCtx.lineJoin='round';trailCtx.shadowColor='#ff4922';trailCtx.shadowBlur=30;trailCtx.stroke();
-   const ribbons=[{offset:-8,phase:1,width:1.5},{offset:8,phase:3,width:1.5},{offset:-3,phase:2,width:.9},{offset:3,phase:4,width:.9}];
-   ribbons.forEach((r,index)=>{drawRibbon(trailPoints,r.offset,r.phase,2.5,now);trailCtx.strokeStyle=index<2?'rgba(255,117,45,.76)':'rgba(255,185,76,.72)';trailCtx.lineWidth=r.width;trailCtx.shadowColor=index<2?'#ff5325':'#ffd05e';trailCtx.shadowBlur=index<2?18:12;trailCtx.stroke()});
-   drawRibbon(trailPoints,0,0,1.1,now);trailCtx.strokeStyle=fire;trailCtx.lineWidth=2.5;trailCtx.shadowColor='#ffb342';trailCtx.shadowBlur=22;trailCtx.stroke();
-   drawRibbon(trailPoints,0,0,.7,now);trailCtx.setLineDash([15,34]);trailCtx.lineDashOffset=-now*.055;trailCtx.strokeStyle='rgba(255,242,173,.92)';trailCtx.lineWidth=1.2;trailCtx.shadowColor='#fff0ae';trailCtx.shadowBlur=15;trailCtx.stroke();trailCtx.setLineDash([]);
+   // A wide, soft fire bed creates the broad luminous plume in the reference.
+   drawRibbon(trailPoints,0,0,6,now);
+   trailCtx.strokeStyle='rgba(255,61,19,.22)';trailCtx.lineWidth=54;trailCtx.lineCap='round';trailCtx.lineJoin='round';trailCtx.shadowColor='#ff3b16';trailCtx.shadowBlur=76;trailCtx.stroke();
+   drawRibbon(trailPoints,0,0,4,now);trailCtx.strokeStyle='rgba(255,82,23,.42)';trailCtx.lineWidth=25;trailCtx.shadowColor='#ff481b';trailCtx.shadowBlur=58;trailCtx.stroke();
+   drawRibbon(trailPoints,0,0,2.2,now);trailCtx.strokeStyle='rgba(255,90,30,.88)';trailCtx.lineWidth=9;trailCtx.shadowColor='#ff4a1b';trailCtx.shadowBlur=38;trailCtx.stroke();
+   const ribbons=[{offset:-42,phase:.3,width:2.1},{offset:-30,phase:1.4,width:3.2},{offset:-18,phase:2.5,width:2.6},{offset:-7,phase:3.4,width:3.8},{offset:8,phase:4.2,width:3.1},{offset:20,phase:5.1,width:2.7},{offset:33,phase:6.1,width:3.4},{offset:45,phase:2.1,width:1.8}];
+   ribbons.forEach((r,index)=>{drawRibbon(trailPoints,r.offset,r.phase,5.5,now);trailCtx.strokeStyle=index%3===0?'rgba(255,65,24,.9)':index%3===1?'rgba(255,132,43,.9)':'rgba(255,194,83,.84)';trailCtx.lineWidth=r.width;trailCtx.shadowColor=index%3===0?'#ff431d':index%3===1?'#ff7a28':'#ffd66e';trailCtx.shadowBlur=34;trailCtx.stroke()});
+   drawRibbon(trailPoints,0,0,2.8,now);trailCtx.strokeStyle=fire;trailCtx.lineWidth=4;trailCtx.shadowColor='#ffc34e';trailCtx.shadowBlur=32;trailCtx.stroke();
+   drawRibbon(trailPoints,0,0,1.7,now);trailCtx.setLineDash([26,24]);trailCtx.lineDashOffset=-now*.09;trailCtx.strokeStyle='rgba(255,244,188,.98)';trailCtx.lineWidth=1.8;trailCtx.shadowColor='#fff2ae';trailCtx.shadowBlur=24;trailCtx.stroke();trailCtx.setLineDash([]);
    trailCtx.restore();
   }
  }
