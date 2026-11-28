@@ -221,6 +221,7 @@ const aura=document.querySelector('.cursor-aura'),trailCanvas=document.querySele
 let targetX=-500,targetY=-500,auraX=-500,auraY=-500,trailPoints=[],lastMove=0;
 function sizeTrail(){if(!trailCanvas||!trailCtx)return;const dpr=Math.min(window.devicePixelRatio||1,1.25);trailCanvas.width=Math.round(innerWidth*dpr);trailCanvas.height=Math.round(innerHeight*dpr);trailCtx.setTransform(dpr,0,0,dpr,0,0)}
 sizeTrail();addEventListener('resize',sizeTrail,{passive:true});
+addEventListener('pointerleave',()=>{document.body.classList.remove('pointer-active');targetX=-500;targetY=-500;},{passive:true});
 addEventListener('pointermove',event=>{
  if(event.pointerType!=='mouse')return;
  targetX=event.clientX;targetY=event.clientY;document.body.classList.add('pointer-active');
