@@ -10,8 +10,11 @@ function startHeroGlow() {
   if (layers.length !== 3 || layers.some(layer => !layer.context)) return;
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const pointerLifetime = 520;
+  const pointerDelay = 26;
+  const pointerHold = 85;
+  const pointerFade = 850;
   const idleCycle = 4100;
+  const idleTrailFraction = .30;
   const strands = [
     { offset: -26, width: .85, color: '255,68,19', gain: .68, end: 22 },
     { offset: -17, width: 1.3, color: '255,129,39', gain: .83, end: 7 },
@@ -34,6 +37,8 @@ function startHeroGlow() {
   let lastMouse = -Infinity, idleSince = null, idleLoop = null;
   let lastFrame = null, idleOpacity = 0;
   let points = [], departing = [];
+  let pointerAnchor = null;
+  const pointerQueue = [];
 
   function clear() {
     for (const { context } of layers) context.clearRect(0, 0, width, height);
@@ -58,6 +63,8 @@ function startHeroGlow() {
     points = [];
     departing = [];
     previous = null;
+    pointerAnchor = null;
+    pointerQueue.length = 0;
   }
 
   function addPoint(x, y, time) {
@@ -87,6 +94,27 @@ function startHeroGlow() {
     distance += segment;
     speed = nextSpeed;
     previous = { x, y, time };
+  }
+
+  function advancePointer(now) {
+    // Play back slightly behind the input so each frame can interpolate between actual mouse positions.
+    const playhead = now - pointerDelay;
+    while (pointerQueue.length && pointerQueue[0].time <= playhead) {
+      const sample = pointerQueue.shift();
+      if (sample.leave) {
+        pointerAnchor = null;
+        previous = null;
+      } else {
+        pointerAnchor = sample;
+        addPoint(sample.x, sample.y, sample.time);
+      }
+    }
+    const next = pointerQueue[0];
+    if (!pointerAnchor || !next || next.leave) return;
+    const span = next.time - pointerAnchor.time;
+    if (span <= 0 || span > 125) return;
+    const t = (playhead - pointerAnchor.time) / span;
+    addPoint(mix(pointerAnchor.x, next.x, t), mix(pointerAnchor.y, next.y, t), playhead);
   }
 
   function makeIdleLoop() {
@@ -129,12 +157,13 @@ function startHeroGlow() {
     const headIndex = Math.floor(position);
     const fraction = position - headIndex;
     const curve = [];
-    for (let offset = count - 1; offset >= 0; offset--) {
+    const tailSamples = Math.ceil(count * idleTrailFraction);
+    for (let offset = tailSamples; offset >= 0; offset--) {
       const index = (headIndex - offset + count) % count;
       const a = path[index], b = path[(index + 1) % count];
       const age = offset / count;
-      const afterglow = .27 * (1 - ease(.79, 1, age));
-      const streak = .73 * (1 - ease(.045, .27, age));
+      const afterglow = .23 * (1 - ease(.09, idleTrailFraction, age));
+      const streak = .77 * (1 - ease(.035, .17, age));
       curve.push({
         x: mix(a.x, b.x, fraction), y: mix(a.y, b.y, fraction),
         nx: mix(a.nx, b.nx, fraction), ny: mix(a.ny, b.ny, fraction),
@@ -175,33 +204,47 @@ function startHeroGlow() {
     }
   }
 
+  function pointerOpacity(trail, now) {
+    const last = trail.at(-1);
+    if (!last) return 0;
+    const elapsed = Math.max(0, now - last.time - pointerHold);
+    return Math.max(0, 1 - elapsed / pointerFade);
+  }
+
+  function pointerTailLength() {
+    return Math.min(440, width * .43);
+  }
+
   function pointerCurve(trail, now, level) {
     if (trail.length < 3) return [];
     const head = trail[trail.length - 1];
-    const limit = Math.min(1130, width * .87);
+    const limit = pointerTailLength();
+    const opacity = pointerOpacity(trail, now) * level;
+    const startFeather = Math.min(52, Math.max(10, head.distance * .35));
     return trail.map((point, i) => {
       const before = trail[Math.max(0, i - 2)];
       const after = trail[Math.min(trail.length - 1, i + 2)];
       const dx = after.x - before.x, dy = after.y - before.y;
       const length = Math.hypot(dx, dy) || 1;
       const behind = head.distance - point.distance;
-      const speedLight = ease(.095, .95, point.speed);
-      const fade = (1 - ease(92, pointerLifetime, now - point.time))
-        * (1 - ease(limit - 110, limit, behind)) * ease(0, 75, point.distance);
+      const speedLight = ease(.045, .82, point.speed);
+      const fade = (1 - ease(220, 670, head.time - point.time))
+        * (1 - ease(limit * .63, limit, behind)) * ease(0, startFeather, point.distance);
       return {
-        x: (before.x + point.x * 6 + after.x) / 8,
-        y: (before.y + point.y * 6 + after.y) / 8,
+        x: i === trail.length - 1 ? point.x : (before.x + point.x * 6 + after.x) / 8,
+        y: i === trail.length - 1 ? point.y : (before.y + point.y * 6 + after.y) / 8,
         nx: -dy / length, ny: dx / length, behind, distance: point.distance,
         spread: Math.min(1, width / 820) * (.24 + .76 * speedLight) * (.45 + .55 * ease(0, 155, behind)),
-        light: fade * speedLight * level
+        light: fade * (.24 + .76 * speedLight) * opacity
       };
     });
   }
 
-  function paintTrail(curve) {
+  function paintTrail(curve, isPointer = false) {
     if (curve.length < 3) return;
+    const tipFeather = isPointer ? Math.max(.12, Math.min(1, curve[0].behind / 140)) : 1;
     const [ambient, bloom, cores] = layers.map(layer => layer.context);
-    const plume = curve.map(point => ({ ...point, light: point.light * ease(0, 62, point.behind) }));
+    const plume = curve.map(point => ({ ...point, light: point.light * ease(0, 62 * tipFeather, point.behind) }));
     paintStroke(ambient, plume, '255,49,8', .96, 95, 14);
     paintStroke(ambient, plume, '255,78,12', .8, 43, 14);
 
@@ -210,7 +253,7 @@ function startHeroGlow() {
         // Keep the curve tied to traveled distance when the older points roll off.
         const drift = Math.sin(point.distance * .009 + strand.offset * .15) * 3.1;
         const offset = (strand.offset + drift) * point.spread;
-        const taper = ease(strand.end, strand.end + 45, point.behind);
+        const taper = ease(strand.end * tipFeather, (strand.end + 45) * tipFeather, point.behind);
         return { x: point.x + point.nx * offset, y: point.y + point.ny * offset, light: point.light * taper };
       });
       paintStroke(bloom, filament, strand.color, strand.gain * .88, strand.width + 4.5, 11);
@@ -219,8 +262,10 @@ function startHeroGlow() {
   }
 
   function prune(trail, now) {
-    const minimumDistance = (trail.at(-1)?.distance ?? 0) - Math.min(1130, width * .87) - 16;
-    return trail.filter(point => now - point.time < pointerLifetime && point.distance >= minimumDistance).slice(-220);
+    if (!pointerOpacity(trail, now)) return [];
+    const head = trail.at(-1);
+    const minimumDistance = head.distance - pointerTailLength() - 16;
+    return trail.filter(point => point.time >= head.time - 680 && point.distance >= minimumDistance).slice(-220);
   }
 
   function animate(now) {
@@ -229,15 +274,16 @@ function startHeroGlow() {
     if (idleSince === null) idleSince = now;
     const elapsed = Math.min(80, now - (lastFrame ?? now));
     lastFrame = now;
+    advancePointer(now);
     points = prune(points, now);
     departing = prune(departing, now);
     clear();
     // Keep the loop's phase running while the mouse takes over, then fade it back in.
-    const target = ease(390, 840, now - lastMouse);
+    const target = ease(570, 1080, now - lastMouse);
     idleOpacity = mix(idleOpacity, target, 1 - Math.exp(-elapsed / (target > idleOpacity ? 110 : 65)));
     if (idleLoop && idleOpacity > .012) paintTrail(idleCurve(now, idleOpacity * .91));
-    paintTrail(pointerCurve(departing, now, .69));
-    paintTrail(pointerCurve(points, now, 1));
+    paintTrail(pointerCurve(departing, now, .69), true);
+    paintTrail(pointerCurve(points, now, 1), true);
     frame = requestAnimationFrame(animate);
   }
 
@@ -251,6 +297,8 @@ function startHeroGlow() {
       points = [];
       departing = [];
       previous = null;
+      pointerAnchor = null;
+      pointerQueue.length = 0;
       idleSince = null;
       lastMouse = -Infinity;
       lastFrame = null;
@@ -265,10 +313,14 @@ function startHeroGlow() {
     lastMouse = now;
     const events = event.getCoalescedEvents?.();
     for (const sample of events?.length ? events : [event]) {
-      addPoint(sample.clientX - rect.left, sample.clientY - rect.top, Math.min(now, sample.timeStamp));
+      pointerQueue.push({ x: sample.clientX - rect.left, y: sample.clientY - rect.top, time: Math.min(now, sample.timeStamp) });
     }
   }, { passive: true });
-  hero.addEventListener('pointerleave', () => { previous = null; });
+  hero.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && !paused && !motion.matches && inView) {
+      pointerQueue.push({ leave: true, time: performance.now() });
+    }
+  });
   toggle.addEventListener('click', () => {
     paused = !paused;
     toggle.textContent = paused ? 'Play glow' : 'Pause glow';
