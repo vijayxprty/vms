@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vijay Kumar — Senior Product Designer (UX/UI)</title>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="icon" type="image/png" sizes="180x180" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="apps/assets/vms-favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apps/assets/vms-touch-icon.png">
 <meta name="description" content="Vijay Kumar, Senior Product Designer with 11.5 years behind enterprise platforms, design systems, and research-led redesigns.">
 <script>try{var t=localStorage.getItem("vk-theme");if(!t)t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -430,29 +429,38 @@ section[id],article[id]{scroll-margin-top:96px}
 .exp-list p{margin:0;color:var(--ink2)}
 .page-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="apps/assets/hero-glow.css">
+<link rel="stylesheet" href="assets/portfolio-studio.css?v=studio-hero">
+<script src="apps/assets/hero-glow.js?v=slower-idle" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="read-progress" id="readProgress" aria-hidden="true"></div>
 <div class="cursor-follower" id="cursorFollower" aria-hidden="true"><span class="cdot"></span><span class="clabel" id="cursorLabel"></span></div>
-<nav class="nav" aria-label="Sections">
-  <a class="mark" href="#top">Vijay<span>&nbsp;Kumar</span></a>
+<nav class="nav studio-nav" aria-label="Sections">
+  <span class="studio-rail-brand" aria-hidden="true"><img src="apps/assets/vms-portrait-mark.webp" width="34" height="34" alt=""></span>
+  <div class="studio-nav-inner">
+    <a class="mark" href="#top"><img src="apps/assets/vms-portrait-mark.webp" width="28" height="28" alt=""><b class="studio-name">Vijay&nbsp;Kumar</b></a>
+    <div class="studio-nav-links">
   <a href="#skills">Skills</a>
   <a href="#climb">Journey</a>
   <a href="case-studies.html">Case Studies</a>
   <a href="all-projects.html">All Projects</a>
   <a href="process.html">Process</a>
   <a href="about.html">About</a>
-  <a href="#contact" class="magnetic">Contact</a><button type="button" class="theme-toggle magnetic" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme">&#9789; Dark</button></nav>
+  <a href="#contact" class="magnetic">Contact</a><button type="button" class="theme-toggle magnetic" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme">&#9789; Dark</button>
+    </div>
+  </div>
+</nav>
 <main id="main">
 
 <!-- ============ HERO ============ -->
-<header class="hero-wrap" id="top">
-  <div class="hero-stage">
-    <div class="wrap hero-grid">
-      <div class="hero-copy" data-depth="0.35">
+<header class="studio-landing" id="top">
+  <div class="hero studio-hero">
+    <div class="hero-copy">
         <p class="hero-kicker">Hey, my name is</p>
-        <h1>Vijay Kumar<span class="thin">Making complex systems feel simple &amp; human.</span></h1>
+        <h1>Vijay Kumar <span class="thin">Making complex systems feel simple &amp; human.</span></h1>
         <p class="role">Senior Product Designer (UX/UI)</p>
         <p class="hello">Senior Product Designer with 11.5 years behind enterprise platforms, design systems, and research-led redesigns — most recently leading UX research and design across 50+ products at Johnson &amp; Johnson, after redesigning a global dashboard at Ticketmaster from research with 4,000+ respondents.</p>
         <div class="hero-ctas">
@@ -462,16 +470,29 @@ section[id],article[id]{scroll-margin-top:96px}
           <a class="cta-btn ghost magnetic" href="all-projects.html">View all projects</a>
         </div>
       </div>
-      <div class="portrait-col" data-depth="0.6">
-        <div class="portrait-frame">
-          <img src="assets/headshot.png" alt="Professional headshot of Vijay Kumar" width="423" height="684" fetchpriority="high">
-          <p class="portrait-badge"><b>11.5</b><span>years of<br>design experience</span></p>
-          <div class="portrait-cap"><span>Vijay Kumar</span><span>Kharar, Punjab, India</span></div>
-        </div>
-      </div>
+    <figure class="hero-portrait">
+      <img src="apps/assets/vms-hero-portrait.webp" alt="Vijay Kumar in a dark jacket and glasses" width="1152" height="1152" fetchpriority="high">
+    </figure>
+    <div class="hero-light" aria-hidden="true">
+      <canvas class="hero-light-spill"></canvas>
+      <canvas class="hero-light-bloom"></canvas>
+      <canvas class="hero-light-filaments"></canvas>
     </div>
     <p class="scroll-cue">Scroll</p>
+    <button class="hero-glow-toggle" type="button" hidden>Pause glow</button>
   </div>
+  <aside class="studio-profile" aria-label="Profile">
+    <img class="studio-profile-avatar" src="apps/assets/vms-portrait-mark.webp" width="92" height="92" alt="">
+    <p class="studio-profile-name">Vijay Kumar</p>
+    <p class="studio-profile-role">Senior Product Designer (UX/UI)</p>
+    <p class="studio-profile-location">Kharar, Punjab, India</p>
+    <p class="studio-profile-experience"><b>11.5</b> years of design experience</p>
+    <nav class="studio-profile-links" aria-label="Selected portfolio links">
+      <a href="case-studies.html">Case Studies</a>
+      <a href="all-projects.html">All Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </aside>
 </header>
 
 <section id="skills" aria-label="Skills and tools">
@@ -932,8 +953,6 @@ var cio=new IntersectionObserver(function(es){
 counters.forEach(function(c){cio.observe(c);});
 
 /* ---------- scroll-driven motion (single rAF, scroll listener only sets a flag) ---------- */
-var heroStage=document.querySelector(".hero-stage");
-var heroWrap=document.querySelector(".hero-wrap");
 var railWrap=document.getElementById("railWrap");
 var railTrack=document.getElementById("railTrack");
 var railHint=document.getElementById("railHint");
@@ -956,8 +975,6 @@ function sizeRail(){
 }
 var processLine=document.getElementById("processLine");
 var drawline=processLine?processLine.querySelector(".drawline"):null;
-var parallaxEls=document.querySelectorAll("[data-depth]");
-var pointerTgt={x:0,y:0},pointerCur={x:0,y:0};
 var needFrame=true;
 function apply(){
   needFrame=false;
@@ -971,23 +988,6 @@ function apply(){
   }
   var tt=document.getElementById("toTop");
   if(tt) tt.classList.toggle("show",y>window.innerHeight*0.9);
-  /* hero parallax (desktop fine pointer only; static on touch/small screens) */
-  if(heroWrap&&heroStage&&fine&&wide()&&!reduce){
-    var r=heroWrap.getBoundingClientRect();
-    var p=clamp(-r.top/(r.height-window.innerHeight),0,1);
-    pointerCur.x=lerp(pointerCur.x,pointerTgt.x,0.12);
-    pointerCur.y=lerp(pointerCur.y,pointerTgt.y,0.12);
-    parallaxEls.forEach(function(el){
-      var d=parseFloat(el.getAttribute("data-depth"))||0.5;
-      el.style.transform="translate3d("+(pointerCur.x*22*d).toFixed(1)+"px,"+(-p*90*d+pointerCur.y*14*d).toFixed(1)+"px,0)";
-    });
-    var cue=document.querySelector(".scroll-cue");
-    if(cue) cue.style.opacity=(1-p*2.2).toFixed(2);
-  }else{
-    parallaxEls.forEach(function(el){el.style.transform="";});
-    var cue0=document.querySelector(".scroll-cue");
-    if(cue0) cue0.style.opacity="";
-  }
   /* climb path */
   if(climbTrack&&climbPath){
     var p3=progressOf(climbTrack,window.innerHeight*0.55);
@@ -1241,19 +1241,7 @@ if(railStage){
   });
 }
 
-/* ---------- hero pointer parallax ---------- */
-if(heroStage&&fine&&!reduce&&wide()){
-  heroStage.addEventListener("pointermove",function(e){
-    if(e.pointerType!=="mouse") return;
-    var r=heroStage.getBoundingClientRect();
-    pointerTgt.x=clamp((e.clientX-r.left)/r.width-0.5,-0.5,0.5)*2;
-    pointerTgt.y=clamp((e.clientY-r.top)/r.height-0.5,-0.5,0.5)*2;
-    onScroll();
-  });
-  heroStage.addEventListener("pointerleave",function(){pointerTgt.x=0;pointerTgt.y=0;onScroll();});
-}
-
-/* ---------- 3D tilt + glow (portrait + work cards) ---------- */
+/* ---------- 3D tilt + glow (work cards) ---------- */
 function addTilt(el,maxDeg){
   if(!el||!fine||reduce) return;
   el.addEventListener("pointermove",function(e){
@@ -1269,7 +1257,6 @@ function addTilt(el,maxDeg){
   });
   el.addEventListener("pointerleave",function(){el.style.transform="";});
 }
-document.querySelectorAll(".portrait-frame").forEach(function(el){addTilt(el,5);});
 document.querySelectorAll(".work-card").forEach(function(el){addTilt(el,4);});
 
 /* ---------- custom cursor follower (native cursor stays visible) ---------- */
