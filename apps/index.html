@@ -249,13 +249,13 @@ function drawRibbon(points,offset,phase,amplitude,now){
  const last=position(points.length-1);trailCtx.lineTo(last.x,last.y);
 }
 function animatePointer(now){
- if(aura&&targetX>-100){auraX+=(targetX-auraX)*.42;auraY+=(targetY-auraY)*.42;aura.style.transform='translate3d('+(auraX-280)+'px,'+(auraY-280)+'px,0)'}
+ if(aura&&targetX>-100){auraX+=(targetX-auraX)*.68;auraY+=(targetY-auraY)*.68;aura.style.transform='translate3d('+(auraX-280)+'px,'+(auraY-280)+'px,0)'}
  if(trailCtx){
   const dpr=Math.min(window.devicePixelRatio||1,2);
   trailCtx.clearRect(0,0,trailCanvas.width/dpr,trailCanvas.height/dpr);
-  trailPoints=trailPoints.filter(point=>now-point.t<470);
+  trailPoints=trailPoints.filter(point=>now-point.t<340);
   if(trailPoints.length>1){
-   const fade=Math.max(0,1-(now-lastMove)/420);
+   const fade=Math.max(0,1-(now-lastMove)/300);
    const first=trailPoints[0],last=trailPoints[trailPoints.length-1];
    const fire=trailCtx.createLinearGradient(first.x,first.y,last.x,last.y);
    fire.addColorStop(0,'rgba(255,69,26,0)');
@@ -269,12 +269,13 @@ function animatePointer(now){
    trailCtx.strokeStyle='rgba(255,67,22,.42)';trailCtx.lineWidth=76;trailCtx.lineCap='round';trailCtx.lineJoin='round';trailCtx.shadowColor='#ff431a';trailCtx.shadowBlur=54;trailCtx.stroke();
    drawRibbon(trailPoints,0,0,6,now);
    trailCtx.strokeStyle='rgba(255,102,31,.66)';trailCtx.lineWidth=42;trailCtx.shadowColor='#ff6824';trailCtx.shadowBlur=46;trailCtx.stroke();
-   trailCtx.filter='none';
+   trailCtx.filter='blur(4px)';
    const ribbons=[{offset:-34,phase:.3,width:5.5},{offset:-21,phase:1.7,width:6.5},{offset:-8,phase:2.9,width:5},{offset:7,phase:4.1,width:6.5},{offset:21,phase:5.3,width:5.5},{offset:35,phase:6.1,width:4.5}];
-   ribbons.forEach((r,index)=>{drawRibbon(trailPoints,r.offset,r.phase,8,now);trailCtx.strokeStyle=index%3===0?'rgba(255,83,31,.48)':index%3===1?'rgba(255,151,54,.52)':'rgba(255,208,105,.46)';trailCtx.lineWidth=r.width;trailCtx.shadowColor=index%3===0?'#ff4c20':index%3===1?'#ff8b32':'#ffd66e';trailCtx.shadowBlur=48;trailCtx.stroke()});
+   ribbons.forEach((r,index)=>{drawRibbon(trailPoints,r.offset,r.phase,8,now);trailCtx.strokeStyle=index%3===0?'rgba(255,83,31,.30)':index%3===1?'rgba(255,151,54,.34)':'rgba(255,208,105,.30)';trailCtx.lineWidth=r.width+1;trailCtx.shadowColor=index%3===0?'#ff4c20':index%3===1?'#ff8b32':'#ffd66e';trailCtx.shadowBlur=48;trailCtx.stroke()});
+   trailCtx.filter='blur(2.5px)';
    // Broad, dimmer cores keep the fire luminous without crisp wire-like edges.
    drawRibbon(trailPoints,0,0,4.2,now);trailCtx.strokeStyle=fire;trailCtx.lineWidth=13;trailCtx.shadowColor='#ffad43';trailCtx.shadowBlur=36;trailCtx.stroke();
-   drawRibbon(trailPoints,0,0,2.8,now);trailCtx.strokeStyle='rgba(255,232,160,.42)';trailCtx.lineWidth=5;trailCtx.shadowColor='#fff0ae';trailCtx.shadowBlur=28;trailCtx.stroke();
+   drawRibbon(trailPoints,0,0,2.8,now);trailCtx.strokeStyle='rgba(255,232,160,.30)';trailCtx.lineWidth=5;trailCtx.shadowColor='#fff0ae';trailCtx.shadowBlur=28;trailCtx.stroke();
    trailCtx.restore();
   }
  }
