@@ -175,11 +175,8 @@ footer a{color:#eee}
 .project .media img{width:100%;height:100%;object-fit:cover}
 .project .media img.contain{object-fit:contain;padding:8%;background:#111}
 .project .media img.artwork{object-fit:cover;background:#181616}
-.project .media .screenshot-scroll{position:absolute;z-index:0;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:transparent transparent;}
-.project .media .screenshot-scroll:hover,.project .media .screenshot-scroll:focus-visible{scrollbar-color:rgba(255,255,255,.35) transparent;}
-.project .media .screenshot-scroll::-webkit-scrollbar{width:6px}
-.project .media .screenshot-scroll::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
-.project .media .screenshot-scroll:hover::-webkit-scrollbar-thumb,.project .media .screenshot-scroll:focus-visible::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35)}
+.project .media .screenshot-scroll{position:absolute;z-index:0;inset:0;overflow:hidden;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;}
+.project .media .screenshot-scroll::-webkit-scrollbar{display:none}
 .project .media .screenshot-scroll img.full-shot{display:block;width:100%;height:auto;min-height:0;object-fit:initial;padding:0;background:#111}
 .project .media .media-label,.project .media .open{z-index:3}
 .project .media:after{border-radius:14px;border-color:rgba(255,255,255,.09)}
@@ -230,5 +227,32 @@ addEventListener('pointermove',event=>{if(event.pointerType!=='mouse')return;tar
 function animatePointer(){if(aura&&targetX>-100){auraX+=(targetX-auraX)*.13;auraY+=(targetY-auraY)*.13;aura.style.transform='translate3d('+(auraX-200)+'px,'+(auraY-200)+'px,0)'}if(trailCtx){const dpr=Math.min(window.devicePixelRatio||1,2);trailCtx.clearRect(0,0,trailCanvas.width/dpr,trailCanvas.height/dpr);for(let i=0;i<embers.length;i++){const p=embers[i];p.age+=.012;p.x+=p.vx;p.y+=p.vy;p.rotation+=p.spin;p.vx*=.985;p.vy*=.985;const alpha=Math.max(0,1-p.age/p.life);if(alpha<=0)continue;trailCtx.save();trailCtx.globalAlpha=alpha*.78;trailCtx.translate(p.x,p.y);trailCtx.rotate(p.rotation);trailCtx.strokeStyle='rgba(255,112,63,.88)';trailCtx.shadowColor='#ff5729';trailCtx.shadowBlur=24*alpha;trailCtx.lineWidth=1.3;trailCtx.beginPath();trailCtx.ellipse(0,0,p.r,p.r*.34,0,.25,Math.PI*1.72);trailCtx.stroke();trailCtx.restore()}embers=embers.filter(p=>p.age<p.life);if(trailPoints.length>1){trailCtx.save();trailCtx.beginPath();trailCtx.moveTo(trailPoints[0].x,trailPoints[0].y);for(let i=1;i<trailPoints.length;i++){const p=trailPoints[i];trailCtx.lineTo(p.x,p.y)}trailCtx.strokeStyle='rgba(255,111,63,.28)';trailCtx.lineWidth=5;trailCtx.shadowColor='#ff512b';trailCtx.shadowBlur=22;trailCtx.stroke();trailCtx.restore()}if(trailPoints.length)trailPoints.shift()}requestAnimationFrame(animatePointer)}
 requestAnimationFrame(animatePointer);
 document.querySelectorAll('.project').forEach(card=>card.addEventListener('pointermove',event=>{const rect=card.getBoundingClientRect();card.style.setProperty('--card-x',((event.clientX-rect.left)/rect.width*100)+'%');card.style.setProperty('--card-y',((event.clientY-rect.top)/rect.height*100)+'%')},{passive:true}));
+
+const screenshotFrames=new WeakMap();
+function animateScreenshot(scrollArea,target,duration,easing){
+  const previous=screenshotFrames.get(scrollArea);if(previous)cancelAnimationFrame(previous);
+  const startPosition=scrollArea.scrollTop;let startTime=0;
+  function frame(now){
+    if(!startTime)startTime=now;
+    const progress=Math.min(1,(now-startTime)/duration);
+    const eased=easing==='out'?1-Math.pow(1-progress,3):progress;
+    scrollArea.scrollTop=startPosition+(target-startPosition)*eased;
+    if(progress<1)screenshotFrames.set(scrollArea,requestAnimationFrame(frame));else screenshotFrames.delete(scrollArea);
+  }
+  screenshotFrames.set(scrollArea,requestAnimationFrame(frame));
+}
+document.querySelectorAll('.screenshot-scroll').forEach(scrollArea=>{
+  const revealFullShot=()=>{
+    requestAnimationFrame(()=>{
+      const distance=scrollArea.scrollHeight-scrollArea.clientHeight;
+      if(distance>0)animateScreenshot(scrollArea,distance,5200,'linear');
+    });
+  };
+  const resetPreview=()=>animateScreenshot(scrollArea,0,620,'out');
+  scrollArea.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')revealFullShot()});
+  scrollArea.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse')resetPreview()});
+  scrollArea.addEventListener('focus',revealFullShot);
+  scrollArea.addEventListener('blur',resetPreview);
+});
 
 </script></body></html>
