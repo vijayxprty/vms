@@ -10,8 +10,8 @@ function startHeroGlow() {
   if (layers.length !== 3 || layers.some(layer => !layer.context)) return;
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const lifetime = 520;
-  const idleDelay = 1150;
+  const pointerLifetime = 520;
+  const idleCycle = 4100;
   const strands = [
     { offset: -26, width: .85, color: '255,68,19', gain: .68, end: 22 },
     { offset: -17, width: 1.3, color: '255,129,39', gain: .83, end: 7 },
@@ -30,8 +30,9 @@ function startHeroGlow() {
 
   let width = 0, height = 0, rect, portraitTop = 0;
   let frame = 0, inView = false, paused = false;
-  let source = '', previous = null, distance = 0, speed = 0;
-  let lastMouse = -Infinity, idleSince = 0;
+  let previous = null, distance = 0, speed = 0;
+  let lastMouse = -Infinity, idleSince = null, idleLoop = null;
+  let lastFrame = null, idleOpacity = 0;
   let points = [], departing = [];
 
   function clear() {
@@ -45,6 +46,7 @@ function startHeroGlow() {
     if (rect.width === width && rect.height === height) return;
     width = rect.width;
     height = rect.height;
+    idleLoop = makeIdleLoop();
     for (const { canvas, context, resolution } of layers) {
       const ratio = Math.min(resolution, devicePixelRatio || 1);
       canvas.width = Math.max(1, Math.round(width * ratio));
@@ -58,22 +60,19 @@ function startHeroGlow() {
     previous = null;
   }
 
-  function addPoint(x, y, time, mode) {
-    if (mode !== source || !previous || time - previous.time > 125) {
+  function addPoint(x, y, time) {
+    if (!previous || time - previous.time > 125) {
       if (points.length > 2) departing = points;
       points = [];
       distance = 0;
       speed = 0;
       previous = { x, y, time };
-      source = mode;
       return;
     }
     const segment = Math.hypot(x - previous.x, y - previous.y);
     if (segment < 1.25) return;
     const elapsed = Math.max(4, time - previous.time);
-    const pace = mode === 'idle' ? Math.max(1.35, 1050 / width) : 1;
-    const measuredSpeed = pace * segment / elapsed;
-    const nextSpeed = mix(speed, Math.min(4, Math.max(mode === 'idle' ? .69 : 0, measuredSpeed)), .47);
+    const nextSpeed = mix(speed, Math.min(4, segment / elapsed), .47);
     const divisions = Math.ceil(segment / 6);
     if (!points.length) points.push({ ...previous, distance, speed: nextSpeed });
     for (let i = 1; i <= divisions; i++) {
@@ -90,16 +89,60 @@ function startHeroGlow() {
     previous = { x, y, time };
   }
 
-  function idlePoint(now) {
-    // A broad sweep that crosses the upper hero and curls beside the portrait.
-    const phase = (now - idleSince) * .00182 + 3.8;
-    const radius = Math.min(width * .34, 565);
-    const centerY = Math.min(height * .59, portraitTop + height * .085);
-    const rise = Math.min(height * .28, 265);
-    return {
-      x: width * .5 + radius * (Math.cos(phase) + .13 * Math.sin(phase * 2)),
-      y: centerY + rise * (.76 * Math.sin(phase) + .3 * Math.sin(phase * 2 + .58))
-    };
+  function makeIdleLoop() {
+    const span = Math.min(width * .33, 540);
+    const rise = Math.min(height * .21, span * .39, 176);
+    const centerY = Math.min(height * .61, portraitTop - Math.min(22, height * .03));
+    const samples = [];
+    let length = 0;
+    for (let i = 0; i <= 360; i++) {
+      const angle = i * Math.PI / 180;
+      const x = width * .5 + span * Math.sin(angle);
+      const y = centerY + rise * Math.sin(2 * angle);
+      const dx = span * Math.cos(angle);
+      const dy = 2 * rise * Math.cos(2 * angle);
+      const tangent = Math.hypot(dx, dy);
+      const prior = samples.at(-1);
+      if (prior) length += Math.hypot(x - prior.x, y - prior.y);
+      samples.push({ x, y, nx: -dy / tangent, ny: dx / tangent, length });
+    }
+
+    // Equal distance between samples keeps the glow moving evenly around both loops.
+    const count = Math.round(Math.max(84, Math.min(192, length / 12)));
+    let index = 0;
+    const path = Array.from({ length: count }, (_, step) => {
+      const at = step * length / count;
+      while (samples[index + 1].length < at) index++;
+      const a = samples[index], b = samples[index + 1];
+      const amount = (at - a.length) / (b.length - a.length);
+      return { x: mix(a.x, b.x, amount), y: mix(a.y, b.y, amount),
+        nx: mix(a.nx, b.nx, amount), ny: mix(a.ny, b.ny, amount) };
+    });
+    return { path, length, spread: Math.min(1, rise / 125) };
+  }
+
+  function idleCurve(now, opacity) {
+    const { path, length, spread } = idleLoop;
+    const count = path.length;
+    const progress = .23 + (now - idleSince) / idleCycle;
+    const position = (progress % 1) * count;
+    const headIndex = Math.floor(position);
+    const fraction = position - headIndex;
+    const curve = [];
+    for (let offset = count - 1; offset >= 0; offset--) {
+      const index = (headIndex - offset + count) % count;
+      const a = path[index], b = path[(index + 1) % count];
+      const age = offset / count;
+      const afterglow = .27 * (1 - ease(.79, 1, age));
+      const streak = .73 * (1 - ease(.045, .27, age));
+      curve.push({
+        x: mix(a.x, b.x, fraction), y: mix(a.y, b.y, fraction),
+        nx: mix(a.nx, b.nx, fraction), ny: mix(a.ny, b.ny, fraction),
+        behind: age * length, distance: (progress - age) * length,
+        spread: spread * (.44 + .55 * streak), light: opacity * (afterglow + streak)
+      });
+    }
+    return curve;
   }
 
   function paintStroke(context, path, color, strength, lineWidth, stride) {
@@ -119,23 +162,31 @@ function startHeroGlow() {
       context.lineWidth = lineWidth;
       context.beginPath();
       context.moveTo(first.x, first.y);
-      for (let i = start + 1; i <= end; i++) context.lineTo(path[i].x, path[i].y);
+      for (let i = start + 1; i <= end; i++) {
+        const previous = path[Math.max(0, i - 2)];
+        const from = path[i - 1], to = path[i];
+        const next = path[Math.min(path.length - 1, i + 1)];
+        context.bezierCurveTo(
+          from.x + (to.x - previous.x) / 6, from.y + (to.y - previous.y) / 6,
+          to.x - (next.x - from.x) / 6, to.y - (next.y - from.y) / 6, to.x, to.y
+        );
+      }
       context.stroke();
     }
   }
 
-  function paintTrail(trail, now, level) {
-    if (trail.length < 3) return;
+  function pointerCurve(trail, now, level) {
+    if (trail.length < 3) return [];
     const head = trail[trail.length - 1];
     const limit = Math.min(1130, width * .87);
-    const curve = trail.map((point, i) => {
+    return trail.map((point, i) => {
       const before = trail[Math.max(0, i - 2)];
       const after = trail[Math.min(trail.length - 1, i + 2)];
       const dx = after.x - before.x, dy = after.y - before.y;
       const length = Math.hypot(dx, dy) || 1;
       const behind = head.distance - point.distance;
       const speedLight = ease(.095, .95, point.speed);
-      const fade = (1 - ease(92, lifetime, now - point.time))
+      const fade = (1 - ease(92, pointerLifetime, now - point.time))
         * (1 - ease(limit - 110, limit, behind)) * ease(0, 75, point.distance);
       return {
         x: (before.x + point.x * 6 + after.x) / 8,
@@ -145,6 +196,10 @@ function startHeroGlow() {
         light: fade * speedLight * level
       };
     });
+  }
+
+  function paintTrail(curve) {
+    if (curve.length < 3) return;
     const [ambient, bloom, cores] = layers.map(layer => layer.context);
     const plume = curve.map(point => ({ ...point, light: point.light * ease(0, 62, point.behind) }));
     paintStroke(ambient, plume, '255,49,8', .96, 95, 14);
@@ -165,22 +220,24 @@ function startHeroGlow() {
 
   function prune(trail, now) {
     const minimumDistance = (trail.at(-1)?.distance ?? 0) - Math.min(1130, width * .87) - 16;
-    return trail.filter(point => now - point.time < lifetime && point.distance >= minimumDistance).slice(-220);
+    return trail.filter(point => now - point.time < pointerLifetime && point.distance >= minimumDistance).slice(-220);
   }
 
   function animate(now) {
     frame = 0;
     if (paused || motion.matches || !inView || document.hidden) return;
-    if (!idleSince) idleSince = now;
-    if (now - lastMouse > idleDelay) {
-      const { x, y } = idlePoint(now);
-      addPoint(x, y, now, 'idle');
-    }
+    if (idleSince === null) idleSince = now;
+    const elapsed = Math.min(80, now - (lastFrame ?? now));
+    lastFrame = now;
     points = prune(points, now);
     departing = prune(departing, now);
     clear();
-    paintTrail(departing, now, .69);
-    paintTrail(points, now, source === 'idle' ? .91 : 1);
+    // Keep the loop's phase running while the mouse takes over, then fade it back in.
+    const target = ease(390, 840, now - lastMouse);
+    idleOpacity = mix(idleOpacity, target, 1 - Math.exp(-elapsed / (target > idleOpacity ? 110 : 65)));
+    if (idleLoop && idleOpacity > .012) paintTrail(idleCurve(now, idleOpacity * .91));
+    paintTrail(pointerCurve(departing, now, .69));
+    paintTrail(pointerCurve(points, now, 1));
     frame = requestAnimationFrame(animate);
   }
 
@@ -194,8 +251,10 @@ function startHeroGlow() {
       points = [];
       departing = [];
       previous = null;
-      idleSince = 0;
+      idleSince = null;
       lastMouse = -Infinity;
+      lastFrame = null;
+      idleOpacity = 0;
       clear();
     }
   }
@@ -206,10 +265,10 @@ function startHeroGlow() {
     lastMouse = now;
     const events = event.getCoalescedEvents?.();
     for (const sample of events?.length ? events : [event]) {
-      addPoint(sample.clientX - rect.left, sample.clientY - rect.top, Math.min(now, sample.timeStamp), 'mouse');
+      addPoint(sample.clientX - rect.left, sample.clientY - rect.top, Math.min(now, sample.timeStamp));
     }
   }, { passive: true });
-  hero.addEventListener('pointerleave', () => { if (source === 'mouse') previous = null; });
+  hero.addEventListener('pointerleave', () => { previous = null; });
   toggle.addEventListener('click', () => {
     paused = !paused;
     toggle.textContent = paused ? 'Play glow' : 'Pause glow';
