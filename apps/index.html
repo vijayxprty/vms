@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090909"><meta name="description" content="Explore independent apps and creative tools made by Vijay Mamta Sahani."><title>VMS — Apps and tools by Vijay Mamta Sahani</title>
 <meta name="author" content="Vijay Mamta Sahani"><link rel="canonical" href="https://vijayxprty.github.io/vms/apps/">
-<link rel="icon" type="image/svg+xml" href="https://vijayxprty.github.io/vms/apps/favicon.svg"><link rel="icon" type="image/png" sizes="512x512" href="https://vijayxprty.github.io/vms/apps/favicon.png">
-<link rel="apple-touch-icon" href="https://vijayxprty.github.io/vms/apps/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./assets/vms-favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/vms-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:url" content="https://vijayxprty.github.io/vms/apps/">
 <meta property="og:site_name" content="VMS Apps"><meta property="og:title" content="VMS — Apps and tools by Vijay Mamta Sahani">
 <meta property="og:description" content="Explore independent apps and creative tools made by Vijay Mamta Sahani.">
@@ -192,23 +192,30 @@ footer a{color:#eee}
 .collection{padding-top:92px}
 .collection-head{position:relative}
 .collection h2{max-width:13ch}
-.cursor-aura{position:fixed;z-index:40;left:0;top:0;width:320px;height:320px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,220,150,.045) 0,rgba(255,118,42,.065) 20%,rgba(255,65,24,.035) 44%,transparent 72%);mix-blend-mode:screen;filter:blur(24px);transform:translate3d(-1000px,-1000px,0);transition:opacity .34s ease;will-change:transform}
-body.pointer-active .cursor-aura{opacity:.38}
-body.pointer-still .cursor-aura{opacity:0}
-.cursor-trail{position:fixed;inset:0;z-index:39;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.92;filter:blur(5px)}
 
 
 @media(max-width:900px){.project{height:400px;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;padding:20px}.project .media{min-height:0}.project::before{right:43%;top:33px}}
 @media(max-width:680px){.brand-mark{width:23px;height:23px}.brand>span{font-size:12px}.brand{gap:6px}.project{grid-template-columns:1fr;height:auto;min-height:0;gap:0;padding:13px;border-radius:16px}.project::before{top:25px;right:25px;width:36px;height:36px}.project .media{min-height:0;height:auto;aspect-ratio:1.2/1;border-radius:11px}.project-copy{padding:22px 9px 12px}.project h3{font-size:29px}.project p{margin:12px 0 20px}.collection{padding-top:68px}}
-@media(hover:none), (prefers-reduced-motion:reduce){.cursor-aura,.cursor-trail{display:none!important}.project,.project:hover{transform:none!important}.project[data-reveal]{opacity:1;transform:none;transition:none}}
+@media(hover:none), (prefers-reduced-motion:reduce){.project,.project:hover{transform:none!important}.project[data-reveal]{opacity:1;transform:none;transition:none}}
 
 
 .project .media .screenshot-scroll .full-shot.pair{display:flex;align-items:flex-start;gap:14px;width:100%;height:auto;transform:scale(var(--preview-scale,.35));transform-origin:center top;transition:transform .62s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .project .media .screenshot-scroll .full-shot.pair img{display:block;flex:0 0 calc(50% - 7px);width:calc(50% - 7px);height:auto;min-height:0;object-fit:initial;padding:0;background:#111}
 </style>
+<link rel="stylesheet" href="./assets/hero-glow.css">
+<script src="./assets/hero-glow.js" defer></script>
 </head>
-<body><canvas class="cursor-trail" aria-hidden="true"></canvas><div class="cursor-aura" aria-hidden="true"></div><a class="skip" href="#projects">Skip to projects</a><aside class="profile-rail" aria-label="Site navigation"><a class="rail-brand" href="./" aria-label="VMS home"><img src="./favicon.png" alt="" width="34" height="34"></a><div class="rail-profile"><div class="rail-avatar">V</div><strong>Vijay Mamta Sahani</strong><span>Independent maker</span><span class="rail-location">India · Apps & tools</span></div><nav class="rail-nav"><a href="#projects" class="active"><span>01</span> Apps</a><a href="#creative-tools"><span>02</span> Creative tools</a><a href="https://github.com/vijayxprty" target="_blank" rel="noopener noreferrer"><span>↗</span> GitHub</a></nav><div class="rail-foot">INDEPENDENT<br>PROJECTS</div></aside><div class="wrap"><header class="top"><a class="brand" href="./"><img class="brand-mark" src="./favicon.png" alt=""><span>VMS</span><i>/</i> INDEPENDENT STUDIO</a><nav class="nav" aria-label="Main navigation"><a href="#projects">Apps</a><a href="#creative-tools">Creative tools</a><a href="https://github.com/vijayxprty" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></header>
-<main><section class="hero"><div class="hero-copy"><p class="eyebrow">A small independent studio</p><h1>Useful things.<br><span>Made for real life.</span></h1><p class="intro">A growing collection of apps and creative tools for everyday life. Open a project, try it for yourself, or follow the code back to GitHub.</p><div class="hero-links"><a class="pill" href="#projects">Explore the apps <span>↓</span></a><span class="number">04 projects · 04 unique products</span></div></div><div class="hero-art" aria-label="Artwork and app screen from open source projects"><figure class="shot shot-main"><img src="https://vijayxprty.github.io/secured-documents-app/assets/vault.png" alt="DocuBuds app vault screen"><figcaption>DocuBuds · app screenshot</figcaption></figure><figure class="shot shot-side"><img src="https://vijayxprty.github.io/remibuds/art/capsule-friends.svg" alt="RemiBuds capsule characters illustration"><figcaption>RemiBuds · project artwork</figcaption></figure><span class="orbit" aria-hidden="true">v.</span><span class="hero-foot">Small tools · shared openly · made with care</span></div></section>
+<body><a class="skip" href="#projects">Skip to projects</a><aside class="profile-rail" aria-label="Site navigation"><a class="rail-brand" href="./" aria-label="VMS home"><img src="./assets/vms-portrait-mark.webp" alt="" width="34" height="34"></a><div class="rail-profile"><img class="rail-avatar" src="./assets/vms-portrait-mark.webp" width="92" height="92" alt=""><strong>Vijay Mamta Sahani</strong><span>Independent maker</span><span class="rail-location">India · Apps & tools</span></div><nav class="rail-nav"><a href="#projects" class="active"><span>01</span> Apps</a><a href="#creative-tools"><span>02</span> Creative tools</a><a href="https://github.com/vijayxprty" target="_blank" rel="noopener noreferrer"><span>↗</span> GitHub</a></nav><div class="rail-foot">INDEPENDENT<br>PROJECTS</div></aside><div class="wrap"><header class="top"><a class="brand" href="./"><img class="brand-mark" src="./assets/vms-portrait-mark.webp" alt=""><span>VMS</span><i>/</i> INDEPENDENT STUDIO</a><nav class="nav" aria-label="Main navigation"><a href="#projects">Apps</a><a href="#creative-tools">Creative tools</a><a href="https://github.com/vijayxprty" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></header>
+<main><section class="hero"><div class="hero-copy"><p class="eyebrow">A small independent studio</p><h1>Useful things.<br><span>Made for real life.</span></h1><p class="intro">A growing collection of apps and creative tools for everyday life. Open a project, try it for yourself, or follow the code back to GitHub.</p><div class="hero-links"><a class="pill" href="#projects">Explore the apps <span>↓</span></a><span class="number">04 projects · 04 unique products</span></div></div><figure class="hero-portrait">
+  <img src="./assets/vms-hero-portrait.webp" width="1152" height="1152" alt="Vijay Mamta Sahani in a dark jacket and glasses" fetchpriority="high">
+</figure>
+<div class="hero-light" aria-hidden="true">
+  <canvas class="hero-light-spill"></canvas>
+  <canvas class="hero-light-bloom"></canvas>
+  <canvas class="hero-light-filaments"></canvas>
+</div>
+<button class="hero-glow-toggle" type="button" hidden>Pause glow</button>
+</section>
 <div class="manifesto"><span><strong>Built independently</strong> · shared openly</span><span>Android apps & creative tools</span></div>
 <div id="projects"><section class="collection" data-rail-group><div class="collection-head"><div><p class="section-kicker">01 — Apps & mobile</p><h2>Everyday, made easier.</h2></div><p class="collection-note">Apps for routines, wellbeing, personal records and the little things that add up.</p></div><div class="rail-tools"><div class="progress"><span></span></div><span class="count" aria-live="polite">01 / 03</span><div class="controls"><button type="button" data-direction="-1" aria-label="Previous project">←</button><button type="button" data-direction="1" aria-label="Next project">→</button></div></div><div class="rail" tabindex="0" aria-label="Mobile projects. Scroll horizontally to explore."><article class="project" style="--n:1"><div class="media"><span class="media-label">App screenshots · hover to preview</span><div class="screenshot-scroll" tabindex="0" role="region" aria-label="Scrollable RemiBuds app screenshots"><div class="full-shot pair"><img src="./assets/remibuds-today.jpg" alt="RemiBuds Today medication reminder screen"><img src="./assets/remibuds-sound.jpg" alt="RemiBuds reminder sound settings"></div></div><a class="open" href="https://vijayxprty.github.io/remibuds/" aria-label="Open RemiBuds">↗</a></div><div class="project-copy"><div><h3>RemiBuds</h3><p>Medicine, skincare and everyday reminders, without an account.</p></div><div class="links"><a href="https://vijayxprty.github.io/remibuds/">Try the app <b>↗</b></a><a href="https://github.com/vijayxprty/remibuds">Source <b>↗</b></a></div></div></article>
 <article class="project" style="--n:2"><div class="media"><span class="media-label">App screenshots · hover to preview</span><div class="screenshot-scroll" tabindex="0" role="region" aria-label="Scrollable DocuBuds app screenshots"><div class="full-shot pair"><img src="./assets/docubuds-vault.jpg" alt="DocuBuds vault home screen"><img src="./assets/docubuds-settings.jpg" alt="DocuBuds security and appearance settings"></div></div><a class="open" href="https://vijayxprty.github.io/secured-documents-app/" aria-label="Open DocuBuds">↗</a></div><div class="project-copy"><div><h3>DocuBuds</h3><p>An offline document vault for IDs, records and notes.</p></div><div class="links"><a href="https://vijayxprty.github.io/secured-documents-app/">Try the app <b>↗</b></a><a href="https://github.com/vijayxprty/secured-documents-app">Source <b>↗</b></a></div></div></article>
@@ -219,86 +226,6 @@ body.pointer-still .cursor-aura{opacity:0}
 document.querySelectorAll('[data-rail-group]').forEach(group=>{const rail=group.querySelector('.rail'),items=[...rail.querySelectorAll('.project')],bar=group.querySelector('.progress span'),count=group.querySelector('.count');function update(){const max=rail.scrollWidth-rail.clientWidth;bar.style.width=(max?Math.min(100,(rail.scrollLeft/max)*100+100/items.length):100)+'%';const index=Math.min(items.length,Math.max(1,Math.round(rail.scrollLeft/(items[0].offsetWidth+(parseFloat(getComputedStyle(rail).gap)||0)))+1));count.textContent=String(index).padStart(2,'0')+' / '+String(items.length).padStart(2,'0')}group.querySelectorAll('[data-direction]').forEach(btn=>btn.addEventListener('click',()=>rail.scrollBy({left:Number(btn.dataset.direction)*(items[0].offsetWidth+(parseFloat(getComputedStyle(rail).gap)||0)),behavior:'smooth'})));rail.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});update()});
 const revealTargets=document.querySelectorAll('.collection-head,.project,.closing,.manifesto');revealTargets.forEach(node=>node.setAttribute('data-reveal',''));if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(node=>observer.observe(node))}else{revealTargets.forEach(node=>node.classList.add('is-visible'))}
 
-const aura=document.querySelector('.cursor-aura'),trailCanvas=document.querySelector('.cursor-trail'),trailCtx=trailCanvas?.getContext('2d');
-let targetX=-500,targetY=-500,auraX=-500,auraY=-500,trailPoints=[],lastMove=0,idleTimer=0;
-const TRAIL_LIFE=480;
-function sizeTrail(){if(!trailCanvas||!trailCtx)return;const dpr=Math.min(window.devicePixelRatio||1,1.5);trailCanvas.width=Math.round(innerWidth*dpr);trailCanvas.height=Math.round(innerHeight*dpr);trailCtx.setTransform(dpr,0,0,dpr,0,0)}
-sizeTrail();addEventListener('resize',sizeTrail,{passive:true});
-function releasePointer(){document.body.classList.remove('pointer-active','pointer-still');targetX=-500;targetY=-500;if(idleTimer)clearTimeout(idleTimer)}
-addEventListener('pointerleave',releasePointer,{passive:true});
-document.addEventListener('mouseleave',releasePointer,{passive:true});
-addEventListener('pointermove',event=>{
- if(event.pointerType!=='mouse')return;
- targetX=event.clientX;targetY=event.clientY;
- document.body.classList.add('pointer-active');document.body.classList.remove('pointer-still');
- const now=performance.now(),last=trailPoints[trailPoints.length-1];
- if(!last){trailPoints.push({x:targetX,y:targetY,t:now})}
- else{
-  const dx=targetX-last.x,dy=targetY-last.y,distance=Math.hypot(dx,dy);
-  if(distance>1.5){
-   const steps=Math.max(1,Math.ceil(distance/7));
-   for(let i=1;i<=steps;i++){const f=i/steps;trailPoints.push({x:last.x+dx*f,y:last.y+dy*f,t:now})}
-   if(trailPoints.length>96)trailPoints.splice(0,trailPoints.length-96);
-  }
- }
- lastMove=now;if(idleTimer)clearTimeout(idleTimer);
- idleTimer=setTimeout(()=>document.body.classList.add('pointer-still'),210);
-},{passive:true});
-function drawRibbon(points,offset,phase,wave,now,speed,seed){
- if(points.length<3)return;
- const cumulative=[0];for(let i=1;i<points.length;i++)cumulative[i]=cumulative[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
- const total=cumulative[cumulative.length-1]||1;
- const pos=i=>{
-  const p=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)];
-  const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,s=cumulative[i]/total;
-  const envelope=Math.sin(Math.PI*(.08+.84*s));
-  const drift=Math.sin(s*10.5+phase-now*.018)*wave+Math.sin(s*23+seed-now*.012)*wave*.28;
-  const spread=offset*envelope+drift*envelope;
-  return{x:p.x-(dy/len)*spread,y:p.y+(dx/len)*spread};
- };
- trailCtx.beginPath();const first=pos(0);trailCtx.moveTo(first.x,first.y);
- for(let i=1;i<points.length-1;i++){const p=pos(i),n=pos(i+1);trailCtx.quadraticCurveTo(p.x,p.y,(p.x+n.x)/2,(p.y+n.y)/2)}
- const last=pos(points.length-1);trailCtx.lineTo(last.x,last.y);
-}
-function animatePointer(now){
- if(aura&&targetX>-100){auraX+=(targetX-auraX)*.56;auraY+=(targetY-auraY)*.56;aura.style.transform='translate3d('+(auraX-160)+'px,'+(auraY-160)+'px,0)'}
- if(trailCtx){
-  const dpr=Math.min(window.devicePixelRatio||1,1.5);
-  trailCtx.clearRect(0,0,trailCanvas.width/dpr,trailCanvas.height/dpr);
-  trailPoints=trailPoints.filter(p=>now-p.t<TRAIL_LIFE);
-  if(trailPoints.length>2){
-   const age=now-lastMove,fade=Math.max(0,1-age/TRAIL_LIFE);
-   const first=trailPoints[0],last=trailPoints[trailPoints.length-1],distance=Math.hypot(last.x-first.x,last.y-first.y);
-   const speed=Math.min(1,distance/180);
-   const glow=trailCtx.createLinearGradient(first.x,first.y,last.x,last.y);
-   glow.addColorStop(0,'rgba(255,61,28,0)');glow.addColorStop(.28,'rgba(255,76,28,.22)');glow.addColorStop(.72,'rgba(255,130,42,.48)');glow.addColorStop(1,'rgba(255,226,142,.68)');
-   trailCtx.save();trailCtx.globalAlpha=fade;
-   const strands=[
-    {o:-32,p:.2,w:9,c:'rgba(255,79,28,.34)',g:'#ff4a20',lw:2.3},
-    {o:-23,p:1.1,w:13,c:'rgba(255,112,35,.32)',g:'#ff6c26',lw:2.7},
-    {o:-13,p:2.5,w:8,c:'rgba(255,170,61,.38)',g:'#ff9c38',lw:2.1},
-    {o:-3,p:3.6,w:12,c:'rgba(255,83,28,.34)',g:'#ff5320',lw:2.8},
-    {o:9,p:4.8,w:10,c:'rgba(255,189,77,.4)',g:'#ffc85c',lw:2.1},
-    {o:19,p:5.6,w:14,c:'rgba(255,102,30,.3)',g:'#ff6423',lw:2.6},
-    {o:30,p:6.5,w:9,c:'rgba(255,153,49,.34)',g:'#ff9232',lw:2.0}
-   ];
-   // Low-opacity, wide bloom sits underneath several individually tapered,
-   // gently wandering filaments instead of a solid band.
-   strands.forEach((r,i)=>{
-    drawRibbon(trailPoints,r.o,r.p,r.w*(.72+speed*.42),now,speed,i*1.73);
-    trailCtx.strokeStyle=r.c;trailCtx.lineWidth=r.lw;trailCtx.lineCap='round';trailCtx.lineJoin='round';
-    trailCtx.shadowColor=r.g;trailCtx.shadowBlur=12+speed*10;trailCtx.stroke()
-   });
-   drawRibbon(trailPoints,0,2,17+speed*8,now,speed,8);
-   trailCtx.strokeStyle='rgba(255,92,31,.12)';trailCtx.lineWidth=14+speed*7;trailCtx.lineCap='round';trailCtx.lineJoin='round';trailCtx.shadowColor='#ff5726';trailCtx.shadowBlur=24+speed*12;trailCtx.stroke();
-   drawRibbon(trailPoints,0,4,12+speed*6,now,speed,11);
-   trailCtx.strokeStyle=glow;trailCtx.lineWidth=2.4;trailCtx.shadowColor='#ffae48';trailCtx.shadowBlur=18;trailCtx.stroke();
-   trailCtx.restore()
-  }
- }
- requestAnimationFrame(animatePointer)
-}
-requestAnimationFrame(animatePointer);
 document.querySelectorAll('.project').forEach(card=>card.addEventListener('pointermove',event=>{const rect=card.getBoundingClientRect();card.style.setProperty('--card-x',((event.clientX-rect.left)/rect.width*100)+'%');card.style.setProperty('--card-y',((event.clientY-rect.top)/rect.height*100)+'%')},{passive:true}));
 
 const screenshotFrames=new WeakMap();
