@@ -13,7 +13,7 @@ function startHeroGlow() {
   const pointerDelay = 26;
   const pointerHold = 85;
   const pointerFade = 850;
-  const idleCycle = 4100;
+  const idleCycle = 5200;
   const idleTrailFraction = .30;
   const strands = [
     { offset: -26, width: .85, color: '255,68,19', gain: .68, end: 22 },
