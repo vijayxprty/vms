@@ -177,7 +177,7 @@ footer a{color:#eee}
 .project .media img.artwork{object-fit:cover;background:#181616}
 .project .media .screenshot-scroll{position:absolute;z-index:0;inset:0;overflow:hidden;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;}
 .project .media .screenshot-scroll::-webkit-scrollbar{display:none}
-.project .media .screenshot-scroll img.full-shot{display:block;width:100%;height:auto;min-height:0;object-fit:initial;padding:0;background:#111}
+.project .media .screenshot-scroll img.full-shot{display:block;width:100%;height:auto;min-height:0;object-fit:initial;padding:0;background:#111;transform:scale(var(--preview-scale,.35));transform-origin:center top;transition:transform .62s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .project .media .media-label,.project .media .open{z-index:3}
 .project .media:after{border-radius:14px;border-color:rgba(255,255,255,.09)}
 .project .media-label{left:14px;top:14px}
@@ -242,16 +242,34 @@ function animateScreenshot(scrollArea,target,duration,easing){
   screenshotFrames.set(scrollArea,requestAnimationFrame(frame));
 }
 document.querySelectorAll('.screenshot-scroll').forEach(scrollArea=>{
-  const revealFullShot=()=>{
-    requestAnimationFrame(()=>{
+  const image=scrollArea.querySelector('.full-shot');
+  const media=scrollArea.closest('.media')||scrollArea;
+  let panDelay;
+  const fitPreview=()=>{
+    if(!image?.naturalWidth||!image.naturalHeight||!scrollArea.clientWidth||!scrollArea.clientHeight)return;
+    const fullWidthHeight=scrollArea.clientWidth*(image.naturalHeight/image.naturalWidth);
+    const scale=Math.min(1,scrollArea.clientHeight/fullWidthHeight);
+    scrollArea.style.setProperty('--preview-scale',String(scale));
+  };
+  const expandAndPan=()=>{
+    if(panDelay)clearTimeout(panDelay);
+    fitPreview();
+    scrollArea.style.setProperty('--preview-scale','1');
+    panDelay=setTimeout(()=>{
       const distance=scrollArea.scrollHeight-scrollArea.clientHeight;
       if(distance>0)animateScreenshot(scrollArea,distance,5200,'linear');
-    });
+    },640);
   };
-  const resetPreview=()=>animateScreenshot(scrollArea,0,620,'out');
-  scrollArea.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')revealFullShot()});
-  scrollArea.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse')resetPreview()});
-  scrollArea.addEventListener('focus',revealFullShot);
+  const resetPreview=()=>{
+    if(panDelay)clearTimeout(panDelay);
+    fitPreview();
+    animateScreenshot(scrollArea,0,620,'out');
+  };
+  if(image.complete)fitPreview();else image.addEventListener('load',fitPreview,{once:true});
+  window.addEventListener('resize',fitPreview,{passive:true});
+  media.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')expandAndPan()});
+  media.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse')resetPreview()});
+  scrollArea.addEventListener('focus',expandAndPan);
   scrollArea.addEventListener('blur',resetPreview);
 });
 
