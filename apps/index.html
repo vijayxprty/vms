@@ -274,6 +274,7 @@ function animatePointer(now){
  }
  requestAnimationFrame(animatePointer)
 }
+requestAnimationFrame(animatePointer);
 document.querySelectorAll('.project').forEach(card=>card.addEventListener('pointermove',event=>{const rect=card.getBoundingClientRect();card.style.setProperty('--card-x',((event.clientX-rect.left)/rect.width*100)+'%');card.style.setProperty('--card-y',((event.clientY-rect.top)/rect.height*100)+'%')},{passive:true}));
 
 const screenshotFrames=new WeakMap();
