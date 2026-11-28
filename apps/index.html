@@ -224,9 +224,9 @@ let targetX=-500,targetY=-500,auraX=-500,auraY=-500,trailPoints=[],lastMove=0,id
 const TRAIL_LIFE=480;
 function sizeTrail(){if(!trailCanvas||!trailCtx)return;const dpr=Math.min(window.devicePixelRatio||1,1.5);trailCanvas.width=Math.round(innerWidth*dpr);trailCanvas.height=Math.round(innerHeight*dpr);trailCtx.setTransform(dpr,0,0,dpr,0,0)}
 sizeTrail();addEventListener('resize',sizeTrail,{passive:true});
-function clearPointer(){document.body.classList.remove('pointer-active','pointer-still');targetX=-500;targetY=-500;trailPoints=[];if(idleTimer)clearTimeout(idleTimer);if(trailCtx)trailCtx.clearRect(0,0,innerWidth,innerHeight)}
-addEventListener('pointerleave',clearPointer,{passive:true});
-document.addEventListener('mouseleave',clearPointer,{passive:true});
+function releasePointer(){document.body.classList.remove('pointer-active','pointer-still');targetX=-500;targetY=-500;if(idleTimer)clearTimeout(idleTimer)}
+addEventListener('pointerleave',releasePointer,{passive:true});
+document.addEventListener('mouseleave',releasePointer,{passive:true});
 addEventListener('pointermove',event=>{
  if(event.pointerType!=='mouse')return;
  targetX=event.clientX;targetY=event.clientY;
