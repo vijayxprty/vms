@@ -221,7 +221,7 @@ const revealTargets=document.querySelectorAll('.collection-head,.project,.closin
 
 const aura=document.querySelector('.cursor-aura'),trailCanvas=document.querySelector('.cursor-trail'),trailCtx=trailCanvas?.getContext('2d');
 let targetX=-500,targetY=-500,auraX=-500,auraY=-500,trailPoints=[],lastMove=0,idleTimer=0;
-const TRAIL_LIFE=250;
+const TRAIL_LIFE=480;
 function sizeTrail(){if(!trailCanvas||!trailCtx)return;const dpr=Math.min(window.devicePixelRatio||1,1.5);trailCanvas.width=Math.round(innerWidth*dpr);trailCanvas.height=Math.round(innerHeight*dpr);trailCtx.setTransform(dpr,0,0,dpr,0,0)}
 sizeTrail();addEventListener('resize',sizeTrail,{passive:true});
 function clearPointer(){document.body.classList.remove('pointer-active','pointer-still');targetX=-500;targetY=-500;trailPoints=[];if(idleTimer)clearTimeout(idleTimer);if(trailCtx)trailCtx.clearRect(0,0,innerWidth,innerHeight)}
@@ -252,7 +252,7 @@ function drawRibbon(points,offset,phase,wave,now,speed,seed){
   const p=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)];
   const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,s=cumulative[i]/total;
   const envelope=Math.sin(Math.PI*(.08+.84*s));
-  const drift=Math.sin(s*10.5+phase-now*.004)*wave+Math.sin(s*23+seed)*wave*.28;
+  const drift=Math.sin(s*10.5+phase-now*.018)*wave+Math.sin(s*23+seed-now*.012)*wave*.28;
   const spread=offset*envelope+drift*envelope;
   return{x:p.x-(dy/len)*spread,y:p.y+(dx/len)*spread};
  };
