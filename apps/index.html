@@ -192,9 +192,11 @@ footer a{color:#eee}
 .collection{padding-top:92px}
 .collection-head{position:relative}
 .collection h2{max-width:13ch}
-.cursor-aura{position:fixed;z-index:40;left:0;top:0;width:440px;height:440px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,220,118,.08) 0,rgba(255,123,38,.11) 17%,rgba(255,65,24,.07) 38%,rgba(255,45,18,.025) 58%,transparent 73%);mix-blend-mode:screen;filter:blur(18px);transform:translate3d(-1000px,-1000px,0);transition:opacity .28s;will-change:transform}
-body.pointer-active .cursor-aura{opacity:.72}
-.cursor-trail{position:fixed;inset:0;z-index:39;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.86;filter:blur(9px)}
+.cursor-aura{position:fixed;z-index:40;left:0;top:0;width:320px;height:320px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,220,150,.045) 0,rgba(255,118,42,.065) 20%,rgba(255,65,24,.035) 44%,transparent 72%);mix-blend-mode:screen;filter:blur(24px);transform:translate3d(-1000px,-1000px,0);transition:opacity .34s ease;will-change:transform}
+body.pointer-active .cursor-aura{opacity:.38}
+body.pointer-still .cursor-aura{opacity:0}
+.cursor-trail{position:fixed;inset:0;z-index:39;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.92;filter:blur(5px)}
+
 
 @media(max-width:900px){.project{height:400px;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;padding:20px}.project .media{min-height:0}.project::before{right:43%;top:33px}}
 @media(max-width:680px){.brand-mark{width:23px;height:23px}.brand>span{font-size:12px}.brand{gap:6px}.project{grid-template-columns:1fr;height:auto;min-height:0;gap:0;padding:13px;border-radius:16px}.project::before{top:25px;right:25px;width:36px;height:36px}.project .media{min-height:0;height:auto;aspect-ratio:1.2/1;border-radius:11px}.project-copy{padding:22px 9px 12px}.project h3{font-size:29px}.project p{margin:12px 0 20px}.collection{padding-top:68px}}
@@ -218,66 +220,80 @@ document.querySelectorAll('[data-rail-group]').forEach(group=>{const rail=group.
 const revealTargets=document.querySelectorAll('.collection-head,.project,.closing,.manifesto');revealTargets.forEach(node=>node.setAttribute('data-reveal',''));if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(node=>observer.observe(node))}else{revealTargets.forEach(node=>node.classList.add('is-visible'))}
 
 const aura=document.querySelector('.cursor-aura'),trailCanvas=document.querySelector('.cursor-trail'),trailCtx=trailCanvas?.getContext('2d');
-let targetX=-500,targetY=-500,auraX=-500,auraY=-500,trailPoints=[],lastMove=0;
-function sizeTrail(){if(!trailCanvas||!trailCtx)return;const dpr=Math.min(window.devicePixelRatio||1,1.25);trailCanvas.width=Math.round(innerWidth*dpr);trailCanvas.height=Math.round(innerHeight*dpr);trailCtx.setTransform(dpr,0,0,dpr,0,0)}
+let targetX=-500,targetY=-500,auraX=-500,auraY=-500,trailPoints=[],lastMove=0,idleTimer=0;
+const TRAIL_LIFE=250;
+function sizeTrail(){if(!trailCanvas||!trailCtx)return;const dpr=Math.min(window.devicePixelRatio||1,1.5);trailCanvas.width=Math.round(innerWidth*dpr);trailCanvas.height=Math.round(innerHeight*dpr);trailCtx.setTransform(dpr,0,0,dpr,0,0)}
 sizeTrail();addEventListener('resize',sizeTrail,{passive:true});
-addEventListener('pointerleave',()=>{document.body.classList.remove('pointer-active');targetX=-500;targetY=-500;},{passive:true});
+function clearPointer(){document.body.classList.remove('pointer-active','pointer-still');targetX=-500;targetY=-500;trailPoints=[];if(idleTimer)clearTimeout(idleTimer);if(trailCtx)trailCtx.clearRect(0,0,innerWidth,innerHeight)}
+addEventListener('pointerleave',clearPointer,{passive:true});
+document.addEventListener('mouseleave',clearPointer,{passive:true});
 addEventListener('pointermove',event=>{
  if(event.pointerType!=='mouse')return;
- targetX=event.clientX;targetY=event.clientY;document.body.classList.add('pointer-active');
+ targetX=event.clientX;targetY=event.clientY;
+ document.body.classList.add('pointer-active');document.body.classList.remove('pointer-still');
  const now=performance.now(),last=trailPoints[trailPoints.length-1];
- if(!last||Math.hypot(targetX-last.x,targetY-last.y)>2){
-  trailPoints.push({x:targetX,y:targetY,t:now});
-  if(trailPoints.length>46)trailPoints.shift();
+ if(!last){trailPoints.push({x:targetX,y:targetY,t:now})}
+ else{
+  const dx=targetX-last.x,dy=targetY-last.y,distance=Math.hypot(dx,dy);
+  if(distance>1.5){
+   const steps=Math.max(1,Math.ceil(distance/7));
+   for(let i=1;i<=steps;i++){const f=i/steps;trailPoints.push({x:last.x+dx*f,y:last.y+dy*f,t:now})}
+   if(trailPoints.length>96)trailPoints.splice(0,trailPoints.length-96);
+  }
  }
- lastMove=now;
+ lastMove=now;if(idleTimer)clearTimeout(idleTimer);
+ idleTimer=setTimeout(()=>document.body.classList.add('pointer-still'),210);
 },{passive:true});
-function drawRibbon(points,offset,phase,amplitude,now){
- if(points.length<2)return;
- const position=(index)=>{
-  const p=points[index],before=points[Math.max(0,index-1)],after=points[Math.min(points.length-1,index+1)];
-  const dx=after.x-before.x,dy=after.y-before.y,len=Math.hypot(dx,dy)||1;
-  const wave=Math.sin(index*.48-now*.011+phase)*amplitude;
-  const distance=offset+wave;
-  return{x:p.x-(dy/len)*distance,y:p.y+(dx/len)*distance};
+function drawRibbon(points,offset,phase,wave,now,speed,seed){
+ if(points.length<3)return;
+ const cumulative=[0];for(let i=1;i<points.length;i++)cumulative[i]=cumulative[i-1]+Math.hypot(points[i].x-points[i-1].x,points[i].y-points[i-1].y);
+ const total=cumulative[cumulative.length-1]||1;
+ const pos=i=>{
+  const p=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(points.length-1,i+1)];
+  const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,s=cumulative[i]/total;
+  const envelope=Math.sin(Math.PI*(.08+.84*s));
+  const drift=Math.sin(s*10.5+phase-now*.004)*wave+Math.sin(s*23+seed)*wave*.28;
+  const spread=offset*envelope+drift*envelope;
+  return{x:p.x-(dy/len)*spread,y:p.y+(dx/len)*spread};
  };
- trailCtx.beginPath();
- const first=position(0);trailCtx.moveTo(first.x,first.y);
- for(let i=1;i<points.length-1;i++){
-  const control=position(i),next=position(i+1),mx=(control.x+next.x)/2,my=(control.y+next.y)/2;
-  trailCtx.quadraticCurveTo(control.x,control.y,mx,my);
- }
- const last=position(points.length-1);trailCtx.lineTo(last.x,last.y);
+ trailCtx.beginPath();const first=pos(0);trailCtx.moveTo(first.x,first.y);
+ for(let i=1;i<points.length-1;i++){const p=pos(i),n=pos(i+1);trailCtx.quadraticCurveTo(p.x,p.y,(p.x+n.x)/2,(p.y+n.y)/2)}
+ const last=pos(points.length-1);trailCtx.lineTo(last.x,last.y);
 }
 function animatePointer(now){
- if(aura&&targetX>-100){auraX+=(targetX-auraX)*.68;auraY+=(targetY-auraY)*.68;aura.style.transform='translate3d('+(auraX-280)+'px,'+(auraY-280)+'px,0)'}
+ if(aura&&targetX>-100){auraX+=(targetX-auraX)*.56;auraY+=(targetY-auraY)*.56;aura.style.transform='translate3d('+(auraX-160)+'px,'+(auraY-160)+'px,0)'}
  if(trailCtx){
-  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const dpr=Math.min(window.devicePixelRatio||1,1.5);
   trailCtx.clearRect(0,0,trailCanvas.width/dpr,trailCanvas.height/dpr);
-  trailPoints=trailPoints.filter(point=>now-point.t<340);
-  if(trailPoints.length>1){
-   const fade=Math.max(0,1-(now-lastMove)/300);
-   const first=trailPoints[0],last=trailPoints[trailPoints.length-1];
-   const fire=trailCtx.createLinearGradient(first.x,first.y,last.x,last.y);
-   fire.addColorStop(0,'rgba(255,69,26,0)');
-   fire.addColorStop(.28,'rgba(255,75,27,.22)');
-   fire.addColorStop(.66,'rgba(255,126,34,.82)');
-   fire.addColorStop(1,'rgba(255,228,128,1)');
+  trailPoints=trailPoints.filter(p=>now-p.t<TRAIL_LIFE);
+  if(trailPoints.length>2){
+   const age=now-lastMove,fade=Math.max(0,1-age/TRAIL_LIFE);
+   const first=trailPoints[0],last=trailPoints[trailPoints.length-1],distance=Math.hypot(last.x-first.x,last.y-first.y);
+   const speed=Math.min(1,distance/180);
+   const glow=trailCtx.createLinearGradient(first.x,first.y,last.x,last.y);
+   glow.addColorStop(0,'rgba(255,61,28,0)');glow.addColorStop(.28,'rgba(255,76,28,.22)');glow.addColorStop(.72,'rgba(255,130,42,.48)');glow.addColorStop(1,'rgba(255,226,142,.68)');
    trailCtx.save();trailCtx.globalAlpha=fade;
-   // Blur the plume first so the strands read as one fast, soft flame.
-   trailCtx.filter='none';
-   drawRibbon(trailPoints,0,0,9,now);
-   trailCtx.strokeStyle='rgba(255,67,22,.26)';trailCtx.lineWidth=54;trailCtx.lineCap='round';trailCtx.lineJoin='round';trailCtx.shadowColor='#ff431a';trailCtx.shadowBlur=24;trailCtx.stroke();
-   drawRibbon(trailPoints,0,0,6,now);
-   trailCtx.strokeStyle='rgba(255,102,31,.38)';trailCtx.lineWidth=30;trailCtx.shadowColor='#ff6824';trailCtx.shadowBlur=21;trailCtx.stroke();
-   trailCtx.filter='none';
-   const ribbons=[{offset:-34,phase:.3,width:8},{offset:-21,phase:1.7,width:9},{offset:-8,phase:2.9,width:7},{offset:7,phase:4.1,width:9},{offset:21,phase:5.3,width:8},{offset:35,phase:6.1,width:7}];
-   ribbons.forEach((r,index)=>{drawRibbon(trailPoints,r.offset,r.phase,15,now);trailCtx.strokeStyle=index%3===0?'rgba(255,83,31,.17)':index%3===1?'rgba(255,151,54,.20)':'rgba(255,208,105,.17)';trailCtx.lineWidth=r.width+1;trailCtx.shadowColor=index%3===0?'#ff4c20':index%3===1?'#ff8b32':'#ffd66e';trailCtx.shadowBlur=28;trailCtx.stroke()});
-   trailCtx.filter='none';
-   // Broad, dimmer cores keep the fire luminous without crisp wire-like edges.
-   drawRibbon(trailPoints,0,0,7,now);trailCtx.strokeStyle=fire;trailCtx.lineWidth=24;trailCtx.shadowColor='#ffad43';trailCtx.shadowBlur=36;trailCtx.stroke();
-   drawRibbon(trailPoints,0,0,5,now);trailCtx.strokeStyle='rgba(255,232,160,.18)';trailCtx.lineWidth=12;trailCtx.shadowColor='#fff0ae';trailCtx.shadowBlur=28;trailCtx.stroke();
-   trailCtx.restore();
+   const strands=[
+    {o:-32,p:.2,w:9,c:'rgba(255,79,28,.34)',g:'#ff4a20',lw:2.3},
+    {o:-23,p:1.1,w:13,c:'rgba(255,112,35,.32)',g:'#ff6c26',lw:2.7},
+    {o:-13,p:2.5,w:8,c:'rgba(255,170,61,.38)',g:'#ff9c38',lw:2.1},
+    {o:-3,p:3.6,w:12,c:'rgba(255,83,28,.34)',g:'#ff5320',lw:2.8},
+    {o:9,p:4.8,w:10,c:'rgba(255,189,77,.4)',g:'#ffc85c',lw:2.1},
+    {o:19,p:5.6,w:14,c:'rgba(255,102,30,.3)',g:'#ff6423',lw:2.6},
+    {o:30,p:6.5,w:9,c:'rgba(255,153,49,.34)',g:'#ff9232',lw:2.0}
+   ];
+   // Low-opacity, wide bloom sits underneath several individually tapered,
+   // gently wandering filaments instead of a solid band.
+   strands.forEach((r,i)=>{
+    drawRibbon(trailPoints,r.o,r.p,r.w*(.72+speed*.42),now,speed,i*1.73);
+    trailCtx.strokeStyle=r.c;trailCtx.lineWidth=r.lw;trailCtx.lineCap='round';trailCtx.lineJoin='round';
+    trailCtx.shadowColor=r.g;trailCtx.shadowBlur=12+speed*10;trailCtx.stroke()
+   });
+   drawRibbon(trailPoints,0,2,17+speed*8,now,speed,8);
+   trailCtx.strokeStyle='rgba(255,92,31,.12)';trailCtx.lineWidth=14+speed*7;trailCtx.lineCap='round';trailCtx.lineJoin='round';trailCtx.shadowColor='#ff5726';trailCtx.shadowBlur=24+speed*12;trailCtx.stroke();
+   drawRibbon(trailPoints,0,4,12+speed*6,now,speed,11);
+   trailCtx.strokeStyle=glow;trailCtx.lineWidth=2.4;trailCtx.shadowColor='#ffae48';trailCtx.shadowBlur=18;trailCtx.stroke();
+   trailCtx.restore()
   }
  }
  requestAnimationFrame(animatePointer)
