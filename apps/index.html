@@ -192,9 +192,9 @@ footer a{color:#eee}
 .collection{padding-top:92px}
 .collection-head{position:relative}
 .collection h2{max-width:13ch}
-.cursor-aura{position:fixed;z-index:40;left:0;top:0;width:560px;height:560px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,220,118,.28) 0,rgba(255,123,38,.34) 17%,rgba(255,65,24,.22) 38%,rgba(255,45,18,.08) 58%,transparent 73%);mix-blend-mode:screen;filter:blur(12px);transform:translate3d(-1000px,-1000px,0);transition:opacity .28s;will-change:transform}
-body.pointer-active .cursor-aura{opacity:.95}
-.cursor-trail{position:fixed;inset:0;z-index:39;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.92;filter:blur(16px)}
+.cursor-aura{position:fixed;z-index:40;left:0;top:0;width:440px;height:440px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,220,118,.08) 0,rgba(255,123,38,.11) 17%,rgba(255,65,24,.07) 38%,rgba(255,45,18,.025) 58%,transparent 73%);mix-blend-mode:screen;filter:blur(18px);transform:translate3d(-1000px,-1000px,0);transition:opacity .28s;will-change:transform}
+body.pointer-active .cursor-aura{opacity:.72}
+.cursor-trail{position:fixed;inset:0;z-index:39;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.86;filter:blur(9px)}
 
 @media(max-width:900px){.project{height:400px;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:20px;padding:20px}.project .media{min-height:0}.project::before{right:43%;top:33px}}
 @media(max-width:680px){.brand-mark{width:23px;height:23px}.brand>span{font-size:12px}.brand{gap:6px}.project{grid-template-columns:1fr;height:auto;min-height:0;gap:0;padding:13px;border-radius:16px}.project::before{top:25px;right:25px;width:36px;height:36px}.project .media{min-height:0;height:auto;aspect-ratio:1.2/1;border-radius:11px}.project-copy{padding:22px 9px 12px}.project h3{font-size:29px}.project p{margin:12px 0 20px}.collection{padding-top:68px}}
@@ -266,9 +266,9 @@ function animatePointer(now){
    // Blur the plume first so the strands read as one fast, soft flame.
    trailCtx.filter='none';
    drawRibbon(trailPoints,0,0,9,now);
-   trailCtx.strokeStyle='rgba(255,67,22,.42)';trailCtx.lineWidth=76;trailCtx.lineCap='round';trailCtx.lineJoin='round';trailCtx.shadowColor='#ff431a';trailCtx.shadowBlur=30;trailCtx.stroke();
+   trailCtx.strokeStyle='rgba(255,67,22,.26)';trailCtx.lineWidth=54;trailCtx.lineCap='round';trailCtx.lineJoin='round';trailCtx.shadowColor='#ff431a';trailCtx.shadowBlur=24;trailCtx.stroke();
    drawRibbon(trailPoints,0,0,6,now);
-   trailCtx.strokeStyle='rgba(255,102,31,.66)';trailCtx.lineWidth=42;trailCtx.shadowColor='#ff6824';trailCtx.shadowBlur=26;trailCtx.stroke();
+   trailCtx.strokeStyle='rgba(255,102,31,.38)';trailCtx.lineWidth=30;trailCtx.shadowColor='#ff6824';trailCtx.shadowBlur=21;trailCtx.stroke();
    trailCtx.filter='none';
    const ribbons=[{offset:-34,phase:.3,width:8},{offset:-21,phase:1.7,width:9},{offset:-8,phase:2.9,width:7},{offset:7,phase:4.1,width:9},{offset:21,phase:5.3,width:8},{offset:35,phase:6.1,width:7}];
    ribbons.forEach((r,index)=>{drawRibbon(trailPoints,r.offset,r.phase,15,now);trailCtx.strokeStyle=index%3===0?'rgba(255,83,31,.17)':index%3===1?'rgba(255,151,54,.20)':'rgba(255,208,105,.17)';trailCtx.lineWidth=r.width+1;trailCtx.shadowColor=index%3===0?'#ff4c20':index%3===1?'#ff8b32':'#ffd66e';trailCtx.shadowBlur=28;trailCtx.stroke()});
