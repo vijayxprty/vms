@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/portfolio-theme.css?v=studio-palette">
 <link rel="stylesheet" href="assets/portfolio-base.css?v=studio-palette">
-</head>
+<style>.case :is(h4,figure){scroll-margin-top:110px}.case .reading{font-size:14px;margin:10px 0 24px}.case .reading b,.brief a,.reading a{color:var(--accent-dark)}.brief a,.reading a{text-decoration:underline;text-underline-offset:3px}.brief p{margin-top:12px}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="nav" aria-label="Sections">
@@ -37,17 +37,18 @@
       <h3>Personalized lawn care, reimagined</h3>
       <p class="sub">A revolutionary DTC brand delivering personalized, environmentally responsible lawn care plans based on scientific data and user-specific insights.</p>
       <p class="case-meta"><b>Project:</b> getsunday.com &nbsp;·&nbsp; <b>Role:</b> UI/UX Designer (Marketing Platform Design) &nbsp;·&nbsp; <b>Tools:</b> Adobe XD, Illustrator, Photoshop, Balsamiq, InVision &nbsp;·&nbsp; <b>Approach:</b> User-Centered Design, Agile Collaboration</p>
-      <h4>Project overview</h4>
+      <div class="brief"><h4>What does a custom plan include?</h4><ul><li><b>My role</b> — I designed the marketing site and the visual system for landing pages and campaigns.</li><li><b>Decision</b> — I put the plan explanation and supporting evidence in the homepage flow so visitors could judge the offer before committing.</li><li><b>Outcome</b> — Stakeholders reported faster plan selection and a higher add-to-cart rate.</li></ul><p><a href="#part-8">Design choices</a> · <a href="#part-12">Results</a> · <a href="#screen-1">Screens</a></p></div>
+<h4 id="part-0">Project overview</h4>
       <p>Sunday Lawn Care is a revolutionary DTC brand that delivers personalized, environmentally responsible lawn care plans based on scientific data and user-specific insights. With a booming presence in the U.S. and a mission rooted in sustainability, their digital platform needed to convey trust, precision, and lifestyle appeal — all while educating customers and converting visits into subscriptions.</p>
       <p><b>My role:</b> I designed the marketing site — homepage, landing pages, promotional sections, and the visual system behind them, plus supporting social and email graphics. The goal was not just a prettier site: it was to turn scientific, personalised lawn care into something a first-time homeowner could understand and buy.</p>
-      <h4>Objectives</h4>
+      <h4 id="part-1">Objectives</h4>
       <ul>
         <li>Redesign the marketing pages to better communicate the product&rsquo;s value proposition</li>
         <li>Improve user engagement through thoughtful UX</li>
         <li>Support growth and conversion goals through better structure and clarity</li>
         <li>Create reusable and consistent design systems aligned with brand language</li>
       </ul>
-      <h4>Discovery &amp; research</h4>
+      <h4 id="part-2">Discovery &amp; research</h4>
       <p><b>1. Stakeholder interviews.</b> I collaborated with internal stakeholders — marketing heads, business owners, and brand strategists — to understand their short- and long-term goals. Each discussion revealed unique insights into the product positioning and audience needs.</p>
       <p><b>2. Competitive analysis.</b> I reviewed competitors like TruGreen, LawnLove, and GreenPal to understand market gaps and UI/UX patterns. Many lacked personalization, sustainability-focused visuals, or educational content.</p>
       <p><b>3. Design audit.</b> I conducted a full audit of their existing site and content structure:</p>
@@ -57,9 +58,9 @@
         <li>No clear narrative flow</li>
         <li>Fragmented call-to-action (CTA) patterns</li>
       </ul>
-      <h4>Strategy &amp; planning — user persona development</h4>
+      <h4 id="part-3">Strategy &amp; planning — user persona development</h4>
       <p>As part of the user research phase for GetSunday&rsquo;s website redesign and marketing content strategy, I conducted qualitative interviews to understand the audience deeply — what they need, what they fear, and what motivates their purchase decisions.</p>
-      <h4>Research methodology</h4>
+      <h4 id="part-4">Research methodology</h4>
       <p><b>Approach:</b> Semi-structured interviews (30–40 mins) via Zoom and Google Meet.</p>
       <p><b>Recruitment platforms:</b> I reached out to potential interviewees using:</p>
       <ul>
@@ -73,7 +74,7 @@
         <li>Calendly for scheduling</li>
         <li>Notion and Otter.ai for note-taking and transcription</li>
       </ul>
-      <h4>Interview summary</h4>
+      <h4 id="part-5">Interview summary</h4>
       <table class="data-table">
         <thead><tr><th>Interviewer</th><th>Participant</th><th>Source platform</th><th>Type</th><th>Agreement method</th></tr></thead>
         <tbody>
@@ -83,20 +84,20 @@
         </tbody>
       </table>
       <p>Three personas came out of the interviews: an eco-conscious parent who distrusts ‘organic’ claims, a first-time homeowner overwhelmed by jargon, and an enthusiast who wants transparent data. Each one changed a specific design decision below.</p>
-      <h4>Personas developed from insights</h4>
+      <h4 id="part-6">Personas developed from insights</h4>
       <div class="persona"><b>1. Jennifer Marks — the eco-conscious parent.</b>
         <p><b>Demographics:</b> Married, 37, 2 kids, lives in Portland, OR. <b>Goals:</b> A lush lawn that&rsquo;s safe for her kids and pets. <b>Pain points:</b> Confused by labels, distrusts &ldquo;organic&rdquo; claims. <b>Tech comfort:</b> Moderate, shops online, active on Instagram. <b>Insights:</b> Responds well to visuals and stories about family safety. <b>Design solution:</b> Focused on clear pet-safe messaging, visual trust markers like icons &amp; badges, and added testimonials from parents.</p></div>
       <div class="persona"><b>2. Kyle Johnson — the first-time homeowner.</b>
         <p><b>Demographics:</b> 28, recently bought a house in Texas, works in tech. <b>Goals:</b> Wants a clean, green lawn without becoming an expert. <b>Pain points:</b> Feels overwhelmed by lawn care jargon. <b>Tech comfort:</b> High — uses apps for everything, reads reviews. <b>Insights:</b> Loved the idea of a personalized quiz to build confidence. <b>Design solution:</b> Designed an onboarding quiz funnel + mobile-friendly UI with progressive disclosure of content.</p></div>
       <div class="persona"><b>3. Brian Cole — the lawn care enthusiast.</b>
         <p><b>Demographics:</b> 52, lives in Ohio, works in local government, mows lawn twice a week. <b>Goals:</b> Wants to optimize his yard&rsquo;s performance, improve soil health. <b>Pain points:</b> Distrusts vague product info, needs transparency. <b>Tech comfort:</b> Moderate — prefers desktop, reads PDF guides. <b>Insights:</b> Needed detailed comparisons, transparent results and soil testing info. <b>Design solution:</b> Added detailed product comparisons, real customer data and &ldquo;how it works&rdquo; breakdown. Also created downloadable PDFs.</p></div>
-      <h4>UX goals</h4>
+      <h4 id="part-7">UX goals</h4>
       <ul>
         <li>Clear, benefits-focused storytelling</li>
         <li>Simplified navigation and plan selection</li>
         <li>Trust-building visuals and content</li>
       </ul>
-      <h4>Wireframes &amp; UX flow</h4>
+      <h4 id="part-8">Wireframes &amp; UX flow</h4>
       <p>Before jumping into high fidelity, I mapped user flows and wireframes in Balsamiq. These were low-fidelity but helped stakeholders quickly visualize direction. Key flows designed:</p>
       <ul>
         <li>Homepage Scroll Flow (Problem &gt; Solution &gt; Proof &gt; CTA)</li>
@@ -104,7 +105,7 @@
         <li>Plan Personalization Flow</li>
         <li>Trust Markers &amp; Environmental Proof Points</li>
       </ul>
-      <h4>Visual design &amp; UI system</h4>
+      <h4 id="part-9">Visual design &amp; UI system</h4>
       <p>I translated wireframes into high-fidelity UI using Adobe XD, ensuring scalability and alignment with brand guidelines. Visual direction:</p>
       <ul>
         <li>Natural tones (greens, browns) for eco-feel</li>
@@ -113,15 +114,15 @@
         <li>Lifestyle photography to humanize lawn care</li>
       </ul>
       <p><b>Reusability:</b> I created a modular system of components for CTAs, testimonials, product benefits, and FAQs to ensure consistency across all marketing assets.</p>
-      <h4>A/B testing &amp; iteration</h4>
+      <h4 id="part-10">A/B testing &amp; iteration</h4>
       <p>Working with the analytics team and product marketing lead, we ran A/B tests for: hero CTAs (e.g., &ldquo;Start My Plan&rdquo; vs. &ldquo;Get a Free Soil Test&rdquo;), section ordering, and button placements. Tools used: InVision for prototyping, Google Optimize for testing variations.</p>
-      <h4>Collaboration &amp; workflow</h4>
+      <h4 id="part-11">Collaboration &amp; workflow</h4>
       <ul>
         <li><b>Agile sprints:</b> Weekly design check-ins with development and content teams</li>
         <li><b>Versioning:</b> Used XD&rsquo;s design system components for shared access</li>
         <li><b>Handoff:</b> Delivered dev-ready screens, responsive specs, and design tokens</li>
       </ul>
-      <h4>Results &amp; impact</h4>
+      <h4 id="part-12">Results &amp; impact</h4><p><b>How to read the results.</b> The interview summary lists three people. Each interview ran 30–40 minutes. The A/B tests were separate. No test audience size, duration, winning variant or conversion figures are reported.</p>
       <p>Although I wasn&rsquo;t in charge of tracking exact KPIs, here&rsquo;s what stakeholders shared post-launch:</p>
       <ul>
         <li>Higher engagement and lower bounce rates on newly designed pages, as reported by stakeholders</li>
@@ -130,21 +131,21 @@
         <li>Positive customer feedback about &ldquo;easy-to-understand&rdquo; layout</li>
       </ul>
       <p>These insights were tracked using: Google Analytics (for bounce rate &amp; time-on-page), Hotjar (for heatmaps and scroll depth), and stakeholder-provided performance snapshots.</p>
-      <h4>Challenges I tackled</h4>
+      <h4 id="part-13">Challenges I tackled</h4>
       <ul>
         <li>Explaining complex science-backed personalization to a general audience</li>
         <li>Adapting messaging for users across skill levels — from lawn newbies to enthusiasts</li>
         <li>Designing with eco-consciousness at the core while keeping conversion in mind</li>
       </ul>
-      <h4>What I learned</h4>
+      <h4 id="part-14">What I learned</h4>
       <p>This project was a masterclass in balancing marketing conversion with ethical design. I also refined my cross-functional collaboration skills and strengthened my command over systematic, scalable UI components that support evolving content strategies.</p>
-      <h4>Conclusion</h4>
+      <h4 id="part-15">Conclusion</h4>
       <p>Designing for Sunday Lawn Care allowed me to craft an interface that doesn&rsquo;t just sell a product — it builds trust, delivers value, and promotes eco-awareness. My contribution helped turn scientific insights into a user-friendly experience people actually enjoy using.</p>
       <p class="back-link"><a href="case-studies.html">&uarr; Back to all case studies</a></p>
     </div>
     <div>
-      <figure><img src="assets/sunday-full.jpg" alt="Sunday Lawn Care marketing website design" width="945" height="945" loading="lazy"><figcaption>Marketing pages — natural tones, clean whitespace, and lifestyle photography to humanize lawn care.</figcaption></figure>
-      <h4>At a glance</h4>
+      <figure id="screen-1"><img src="assets/sunday-full.jpg" alt="Sunday Lawn Care marketing website design" width="945" height="945" loading="lazy"><figcaption>Marketing pages — natural tones, clean whitespace, and lifestyle photography to humanize lawn care.</figcaption></figure><p class="reading"><b>01</b> &nbsp;Start at the address field in the photograph. The three illustrations below explain the plan, and the map connects the offer to the visitor’s location. <a target="_blank" rel="noopener" href="assets/sunday-full.jpg">View full size ↗</a></p>
+      <h4 id="part-16">At a glance</h4>
       <ul>
         <li><b>Client:</b> Sunday Lawn Care (getsunday.com), U.S. DTC brand</li>
         <li><b>Focus:</b> Marketing site, landing pages, visual storytelling</li>
